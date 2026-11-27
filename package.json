@@ -1,0 +1,16 @@
+{
+  "name": "sonder-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "postinstall": "node scripts/prepare-identity.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.78.0",
+    "@netlify/identity": "^2.0.1"
+  }
+}
