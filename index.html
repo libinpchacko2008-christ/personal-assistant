@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7fc">
+    <title>Sonder — Your personal AI assistant</title>
+    <meta name="description" content="Ask Sonder a question, untangle an idea, or get help finding the right words.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sonder">
+    <meta property="og:title" content="Sonder — Your personal AI assistant">
+    <meta property="og:description" content="Ask Sonder a question, untangle an idea, or get help finding the right words.">
+    <link rel="icon" href="/sonder.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+    <script type="module" src="/install.js"></script>
+    <script type="module" src="/account.js"></script>
+  </head>
+  <body>
+    <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.4-3.4A7.5 7.5 0 1 1 20 11.5Z"/></symbol>
+        <symbol id="library" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></symbol>
+        <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+        <symbol id="diagonal" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+        <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+        <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2.5c1 6.2 3.3 8.5 9.5 9.5-6.2 1-8.5 3.3-9.5 9.5-1-6.2-3.3-8.5-9.5-9.5 6.2-1 8.5-3.3 9.5-9.5Z"/></symbol>
+        <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 1.5"/></symbol>
+        <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8.6 15.5c-.4-1.8-2.5-2.7-2.5-6a5.9 5.9 0 0 1 11.8 0c0 3.3-2.1 4.2-2.5 6Z"/></symbol>
+        <symbol id="pen" viewBox="0 0 24 24"><path d="m14.5 6.5 3 3M4 20l1.2-5.3L16.5 3.4a1.4 1.4 0 0 1 2 0l2.1 2.1a1.4 1.4 0 0 1 0 2L9.3 18.8 4 20Z"/></symbol>
+        <symbol id="calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></symbol>
+        <symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
+        <symbol id="dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01m3.49 3.5h.01m3.49 3.5h.01" stroke-width="2.8"/></symbol>
+        <symbol id="panel" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+        <symbol id="retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/></symbol>
+        <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+        <symbol id="dashboard" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></symbol>
+        <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+        <symbol id="profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/></symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#question">Skip to chat</a>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar" aria-label="Workspace sidebar">
+        <a class="brand" href="/" id="brand" aria-label="Sonder home">
+          <img src="/sonder.svg" width="40" height="40" alt="">
+          <span><strong>Sonder</strong><small>PERSONAL ASSISTANT</small></span>
+        </a>
+
+        <button class="new-chat" id="new-chat" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#plus"/></svg> New chat
+        </button>
+
+        <nav class="side-nav" aria-label="Workspace">
+          <span class="section-label">Workspace</span>
+          <button class="nav-item current" id="workspace-link" type="button" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#dashboard"/></svg> Dashboard
+          </button>
+          <button class="nav-item" type="button" data-library>
+            <svg class="icon" aria-hidden="true"><use href="#library"/></svg> Prompt library
+            <svg class="icon nav-out" aria-hidden="true"><use href="#diagonal"/></svg>
+          </button>
+        </nav>
+
+        <section class="session" aria-labelledby="session-heading">
+          <h2 class="section-label" id="session-heading">Recent chats</h2>
+          <p id="empty-history">No chats yet. Your conversations from this visit appear here.</p>
+          <ul id="history" aria-label="Session conversations"></ul>
+        </section>
+
+        <div class="session-note">
+          <span class="note-icon"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg></span>
+          <div><strong>Session only</strong><p>Chats clear when you reload.</p></div>
+        </div>
+      </aside>
+      <button class="backdrop" id="backdrop" type="button" tabindex="-1" aria-hidden="true" hidden></button>
+
+      <main class="main" id="main">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="menu" type="button" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#panel"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><strong id="breadcrumb-title">Dashboard</strong></div>
+          <div class="top-actions">
+            <button class="top-action" type="button" data-install><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span>Install app</span></button>
+            <button class="top-action account-action" id="account-button" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#profile"/></svg><span id="account-label">Sign in</span></button>
+          </div>
+        </header>
+
+        <div class="view" id="view">
+          <section class="intro" id="intro" aria-labelledby="welcome-title">
+            <div class="intro-copy">
+              <p class="eyebrow"><span></span> Your AI workspace</p>
+              <h1 id="welcome-title">What’s on <em>your mind?</em></h1>
+              <p class="intro-description">A little help with the questions, plans, and ideas on your desk.</p>
+            </div>
+            <svg class="hero-art" viewBox="0 0 210 180" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="dot-grid" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#6651cb" opacity=".34"/></pattern>
+                <linearGradient id="paper" x1="40" y1="29" x2="151" y2="155" gradientUnits="userSpaceOnUse"><stop stop-color="#f6efff"/><stop offset="1" stop-color="#c2afff"/></linearGradient>
+                <linearGradient id="petal" x1="103" y1="24" x2="103" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#5240bd"/><stop offset="1" stop-color="#a995fb"/></linearGradient>
+                <clipPath id="orb-clip"><circle cx="103" cy="90" r="60"/></clipPath>
+                <path id="orb-petal" d="M103 33c7 16 12 39 0 57-12-18-7-41 0-57Z" fill="url(#petal)"/>
+              </defs>
+              <path d="M103 4v172M17 90h174M42 29l122 122M42 151 164 29" stroke="#826fd4" stroke-width=".65" stroke-dasharray="2 4"/>
+              <circle cx="103" cy="90" r="60" fill="url(#paper)"/>
+              <path d="M43 30h120v120H43z" fill="url(#dot-grid)" clip-path="url(#orb-clip)"/>
+              <circle cx="103" cy="90" r="60" stroke="#8c79dd" stroke-width=".85"/>
+              <circle cx="103" cy="90" r="70" stroke="#7860d0" stroke-width=".7" stroke-dasharray="1 4"/>
+              <circle cx="103" cy="90" r="49" stroke="#7b68cc" stroke-width=".6" opacity=".6"/>
+              <g>
+                <use href="#orb-petal"/><use href="#orb-petal" transform="rotate(45 103 90)"/><use href="#orb-petal" transform="rotate(90 103 90)"/><use href="#orb-petal" transform="rotate(135 103 90)"/><use href="#orb-petal" transform="rotate(180 103 90)"/><use href="#orb-petal" transform="rotate(225 103 90)"/><use href="#orb-petal" transform="rotate(270 103 90)"/><use href="#orb-petal" transform="rotate(315 103 90)"/>
+              </g>
+              <ellipse cx="103" cy="90" rx="85" ry="26" transform="rotate(-29 103 90)" stroke="#6550c3" stroke-width=".95"/>
+              <path d="M103 77c1.2 8.1 4.9 11.8 13 13-8.1 1.2-11.8 4.9-13 13-1.2-8.1-4.9-11.8-13-13 8.1-1.2 11.8-4.9 13-13Z" fill="#fff9ff"/>
+              <path d="M172 31v14m-7-7h14M32 130v10m-5-5h10M49 40v8m-4-4h8" stroke="#6550c3" stroke-linecap="round"/>
+              <circle cx="166" cy="133" r="3" fill="#6250c2"/><circle cx="34" cy="102" r="2" fill="#9480e2"/><circle cx="132" cy="16" r="2" fill="#826edc"/>
+            </svg>
+          </section>
+
+          <section class="transcript" id="transcript" aria-label="Conversation" hidden>
+            <div id="messages"></div>
+            <p class="sr-only" id="chat-status" role="status"></p>
+          </section>
+
+          <div class="compose-area">
+            <form class="composer" id="composer">
+              <label class="sr-only" for="question">Message Sonder</label>
+              <textarea id="question" rows="2" maxlength="4000" placeholder="Ask Sonder anything…" aria-describedby="keyboard-hint" required></textarea>
+              <div class="composer-tools">
+                <button class="surprise" id="surprise" type="button"><svg class="icon" aria-hidden="true"><use href="#dice"/></svg> Surprise me</button>
+                <div class="send-tools">
+                  <span class="keyboard-hint" id="keyboard-hint"><kbd>Enter</kbd> to send</span>
+                  <button class="send" id="send" type="submit" aria-label="Send message" title="Send message" disabled>
+                    <svg class="icon" aria-hidden="true"><use id="send-icon" href="#arrow-up"/></svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+          </div>
+
+          <section class="suggestions" id="suggestions" aria-labelledby="suggestion-title">
+            <div class="section-heading">
+              <h2 id="suggestion-title">Quick starts</h2>
+              <button class="text-button" type="button" data-library>All prompts <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+            </div>
+            <div class="prompt-grid" id="starters"></div>
+          </section>
+
+          <aside class="dashboard-rail" id="dashboard-rail" aria-label="Workspace details">
+            <section class="rail-card session-card" aria-labelledby="visit-title">
+              <span class="rail-icon"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg></span>
+              <h2 id="visit-title">This session</h2>
+              <p class="visit-count"><strong id="chat-count">0</strong> <span id="chat-count-label">chats started</span></p>
+              <p>Your conversations stay here until you reload.</p>
+            </section>
+            <section class="rail-card install-card" aria-labelledby="install-title">
+              <span class="rail-icon"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></span>
+              <h2 id="install-title">Sonder, one tap away</h2>
+              <p>Add Sonder to your home screen or desktop and open it like any other app.</p>
+              <button class="install-link" type="button" data-install><span>Install app</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+              <p class="installed-note" id="installed-note" hidden><svg class="icon" aria-hidden="true"><use href="#check"/></svg> App installed</p>
+            </section>
+          </aside>
+        </div>
+
+        <footer class="footer"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> Sonder can make mistakes. Double-check important details.</footer>
+      </main>
+    </div>
+
+    <dialog class="library-dialog" id="library-dialog" aria-labelledby="library-title">
+      <div class="dialog-head">
+        <div><p class="eyebrow"><span></span> Find a starting point</p><h2 id="library-title">Prompt library</h2></div>
+        <button class="icon-button" id="close-library" type="button" aria-label="Close prompt library"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <p>Pick a prompt to add it to your message. Make it your own before sending.</p>
+      <div class="prompt-grid" id="library-prompts"></div>
+    </dialog>
+
+    <dialog class="library-dialog utility-dialog" id="install-dialog" aria-labelledby="install-dialog-title">
+      <div class="dialog-head">
+        <div><p class="eyebrow"><span></span> Your workspace, anywhere</p><h2 id="install-dialog-title">Install Sonder</h2></div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close install instructions"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <p id="install-intro">Use your browser’s install option to add Sonder to your device.</p>
+      <ol class="install-steps" id="install-steps"></ol>
+      <p class="dialog-note">An internet connection is needed to chat with Sonder.</p>
+    </dialog>
+
+    <dialog class="library-dialog utility-dialog" id="account-dialog" aria-labelledby="account-title">
+      <div class="dialog-head">
+        <div><p class="eyebrow"><span></span> Your Sonder account</p><h2 id="account-title">Sign in</h2></div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close account"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <p id="account-description">Sign in with your email and password.</p>
+      <form id="account-form" class="account-form" method="dialog">
+        <label id="account-email-field">Email address <input id="account-email" type="email" autocomplete="email" maxlength="254" required autofocus></label>
+        <label id="account-password-field">Password <input id="account-password" type="password" autocomplete="current-password" required></label>
+        <button id="account-submit" class="dialog-primary" type="submit">Sign in</button>
+      </form>
+      <p id="account-message" class="account-message" role="status" hidden></p>
+      <div class="account-options">
+        <button id="account-switch" class="text-button" type="button">Create an account</button>
+        <button id="account-forgot" class="text-button" type="button">Forgot password?</button>
+      </div>
+      <p class="dialog-note">Guest chat is always available. Signing in doesn’t save conversations.</p>
+    </dialog>
+
+    <noscript><div class="no-script">Sonder needs JavaScript to send questions and display answers.</div></noscript>
+  </body>
+</html>
